@@ -22,14 +22,15 @@ jobs:
 
       # MSVC, not MinGW: the runner's MinGW (GCC 15) cannot link Qt's prebuilt
       # libQt6EntryPoint.a (undefined __imp___argc), and Qt ships its official
-      # Windows binaries as win64_msvc2022_64 anyway.
+      # Windows binaries as MSVC builds anyway. Qt 6.7.3's MSVC arch is still
+      # named win64_msvc2019_64 (msvc2022_64 only exists from 6.8).
       - name: Install Qt
         uses: jurplel/install-qt-action@v4
         with:
           version: '6.7.3'
           host: 'windows'
           target: 'desktop'
-          arch: 'win64_msvc2022_64'
+          arch: 'win64_msvc2019_64'
           modules: 'qtmultimedia'
           cache: true
 
