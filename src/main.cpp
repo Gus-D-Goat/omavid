@@ -1,6 +1,8 @@
 // omavid — a dead-simple video trimmer and merger. Qt Quick (QML) UI, ffmpeg cuts.
 
-#ifdef Q_OS_WIN
+// Q_OS_WIN only exists after a Qt header is pulled in, so the compiler's own
+// macro decides which entry point to include.
+#if defined(_WIN32)
 #include <QApplication>
 #else
 #include <QGuiApplication>
@@ -15,7 +17,7 @@
 #include "thumbprovider.h"
 
 int main(int argc, char *argv[]) {
-#ifdef Q_OS_WIN
+#if defined(_WIN32)
     QApplication app(argc, argv);
 #else
     QGuiApplication app(argc, argv);
@@ -24,7 +26,7 @@ int main(int argc, char *argv[]) {
 
     // Associates the window with omavid.desktop so the compositor (Wayland app_id
     // = this name) and taskbars pick up our installed icon.
-#ifndef Q_OS_WIN
+#if !defined(_WIN32)
     app.setDesktopFileName("omavid");
 #endif
     QIcon icon = QIcon::fromTheme(QStringLiteral("omavid"));
