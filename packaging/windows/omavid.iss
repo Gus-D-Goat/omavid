@@ -1,5 +1,5 @@
 ; Inno Setup script for Omavid
-; Build with: iscc /DMyAppVersion=0.3.3 /DSourceDir=..\..\dist\omavid packaging\windows\omavid.iss
+; Build with: iscc /DMyAppVersion=0.3.4 /DSourceDir=..\..\dist\omavid packaging\windows\omavid.iss
 
 #ifndef MyAppVersion
 #define MyAppVersion "0.0.0"
