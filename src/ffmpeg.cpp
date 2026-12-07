@@ -3,6 +3,9 @@
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QCoreApplication>
+#include <QDir>
+#include <QFileInfo>
 #include <QProcess>
 #include <QStandardPaths>
 
@@ -79,6 +82,16 @@ VideoInfo probeStream(const QString &path, const QString &selector, const QStrin
 }
 
 QString toolPath(const QString &tool) {
+    const QString bundled = QDir(QCoreApplication::applicationDirPath()).filePath(tool);
+    const QString bundledExe = QStandardPaths::findExecutable(bundled);
+    if (!bundledExe.isEmpty())
+        return bundledExe;
+
+    // On Windows the deployed app ships ffmpeg.exe/ffprobe.exe next to omavid.exe.
+    const QString exePath = QDir(QCoreApplication::applicationDirPath()).filePath(tool + QStringLiteral(".exe"));
+    if (QFileInfo::exists(exePath))
+        return exePath;
+
     return QStandardPaths::findExecutable(tool);
 }
 

@@ -12,7 +12,11 @@
 #include <memory>
 
 #include "filepicker.h"
+#ifdef Q_OS_WIN
+#include "nativefilepicker.h"
+#else
 #include "portalfilepicker.h"
+#endif
 #include "thumbprovider.h"
 #include "thumbworker.h"
 
@@ -41,9 +45,14 @@ QString mp4PathFor(const QString &path) {
 }
 
 bool replaceWithTemp(const QString &tmpPath, const QString &outPath) {
+#ifdef Q_OS_WIN
+    QFile::remove(outPath);
+    return QFile::rename(tmpPath, outPath);
+#else
     const QByteArray tmpName = QFile::encodeName(tmpPath);
     const QByteArray outName = QFile::encodeName(outPath);
     return std::rename(tmpName.constData(), outName.constData()) == 0;
+#endif
 }
 
 QString concatFileLine(const QString &path) {
@@ -120,7 +129,13 @@ struct Backend::BatchContext {
 };
 
 Backend::Backend(ThumbProvider *provider, QObject *parent)
-    : Backend(provider, new PortalFilePicker(), parent) {}
+    : Backend(provider,
+#ifdef Q_OS_WIN
+              new NativeFilePicker(),
+#else
+              new PortalFilePicker(),
+#endif
+              parent) {}
 
 Backend::Backend(ThumbProvider *provider, FilePicker *filePicker, QObject *parent)
     : QObject(parent), m_provider(provider), m_filePicker(filePicker),

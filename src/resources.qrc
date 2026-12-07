@@ -1,5 +1,6 @@
 <RCC>
     <qresource prefix="/">
+        <file alias="omavid.svg">../pkgbuild/omavid.svg</file>
         <file alias="Main.qml">Main.qml</file>
         <file alias="SequenceTimeline.qml">SequenceTimeline.qml</file>
         <file alias="TrimBar.qml">TrimBar.qml</file>

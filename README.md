@@ -96,6 +96,14 @@ Replacement audio is applied on export; preview playback always plays the clip's
 
 ## Install
 
+### Windows
+
+[⬇ Download Omavid for Windows (.exe)](https://github.com/Gus-D-Goat/omavid/releases/latest/download/omavid-windows-x64-setup.exe)
+
+Run the downloaded installer and follow the prompts. Windows SmartScreen may warn because the app is not code-signed yet; choose **More info → Run anyway**.
+
+Also available on the [Releases](https://github.com/Gus-D-Goat/omavid/releases/latest) page: a versioned installer and a portable `.zip` (extract and run `omavid.exe`, no install required). `ffmpeg`/`ffprobe` are bundled, so no separate install is needed.
+
 ### Arch / Omarchy
 
 Install via the Omarchy Package Repository (`omavid`), or build and install the local package straight from the source tree:
@@ -106,7 +114,7 @@ Install via the Omarchy Package Repository (`omavid`), or build and install the 
 
 This installs the binary, desktop entry, app icon, and MIT license.
 
-### AppImage
+### AppImage (Linux)
 
 A self-contained x86_64 AppImage (with `ffmpeg`/`ffprobe` bundled) is built on every push and attached to each tagged release. Download the latest from the [Releases](https://github.com/Gus-D-Goat/omavid/releases) page, make it executable, and run it — no install required:
 
