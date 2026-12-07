@@ -20,15 +20,21 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      # MSVC, not MinGW: the runner's MinGW (GCC 15) cannot link Qt's prebuilt
+      # libQt6EntryPoint.a (undefined __imp___argc), and Qt ships its official
+      # Windows binaries as win64_msvc2022_64 anyway.
       - name: Install Qt
         uses: jurplel/install-qt-action@v4
         with:
           version: '6.7.3'
           host: 'windows'
           target: 'desktop'
-          arch: 'win64_mingw'
+          arch: 'win64_msvc2022_64'
           modules: 'qtmultimedia'
           cache: true
+
+      - name: Set up MSVC environment
+        uses: ilammy/msvc-dev-cmd@v1
 
       - name: Build
         run: |
@@ -36,7 +42,7 @@ jobs:
           New-Item -ItemType Directory -Force -Path build | Out-Null
           cd build
           qmake ..\omavid.pro CONFIG+=release
-          mingw32-make -j $env:NUMBER_OF_PROCESSORS
+          nmake
           if (!(Test-Path .\release\omavid.exe)) { throw "omavid.exe was not produced" }
 
       - name: Stage app
@@ -49,7 +55,7 @@ jobs:
       - name: Deploy Qt runtime
         run: |
           $ErrorActionPreference = 'Stop'
-          windeployqt --release --qmldir src --no-translations dist\omavid\omavid.exe
+          windeployqt --release --compiler-runtime --qmldir src --no-translations dist\omavid\omavid.exe
 
       - name: Bundle ffmpeg
         run: |

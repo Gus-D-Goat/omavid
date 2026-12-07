@@ -1,6 +1,8 @@
 #include <windows.h>
 
-IDI_ICON1 ICON "omavid.ico"
+; Paths in an .rc are resolved from the build directory (qmake runs rc.exe
+; there), so this reaches back to pkgbuild/ for the icon.
+IDI_ICON1 ICON "..\pkgbuild\omavid.ico"
 
 VS_VERSION_INFO VERSIONINFO
  FILEVERSION 0,3,4,0
